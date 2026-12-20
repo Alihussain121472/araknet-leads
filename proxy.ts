@@ -38,11 +38,23 @@ export default async function proxy(request: NextRequest) {
   // 3. Public Routes
   if (
     path === '/' ||
+    path === '/loans' ||
+    path === '/mortgage' ||
+    path === '/business-finance' ||
+    path === '/investment' ||
+    path.startsWith('/calculators/') ||
     path === '/tools' ||
     path.startsWith('/tools/') ||
+    path === '/about' ||
+    path === '/contact' ||
+    path === '/disclaimer' ||
     path === '/privacy' ||
     path === '/terms' ||
     path === '/sitemap.xml' ||
+    path === '/favicon.svg' ||
+    path === '/og-image.png' ||
+    path === '/api/v1/predict-late-risk' ||
+    path === '/api/v1/predict-late-risk/' ||
     path === '/api/auth/login' ||
     path === '/api/auth/signup' ||
     path === '/api/auth/logout' ||

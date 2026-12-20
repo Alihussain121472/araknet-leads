@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, BarChart3, Calculator, FileText, Search } from 'lucide-react';
+import { ArrowRight, BarChart3, Calculator, Clock, FileText, Search } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Free Business Growth Tools | Araknet',
@@ -9,6 +9,7 @@ export const metadata: Metadata = {
 };
 
 const tools = [
+  ['Garment Order Delay Risk Checker', 'Estimate shipment-delay risk from planning-time garment order details. Advisory support only—not a calibrated probability or delivery guarantee.', '/tools/garment-order-delay-risk-checker', Clock],
   ['Website Cost Calculator', 'Estimate your website budget by business type, pages, features, and support needs.', '/tools/website-cost-calculator', Calculator],
   ['Marketing Budget Calculator', 'Plan a practical monthly budget for content, ads, SEO, and local promotion.', '/tools/marketing-budget-calculator', BarChart3],
   ['Local SEO Checklist', 'A step-by-step checklist for improving your business visibility in local search.', '/tools/local-seo-checklist', Search],

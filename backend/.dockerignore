@@ -1,0 +1,12 @@
+.venv*/
+__pycache__/
+*.pyc
+*.pyo
+*.joblib
+*.pkl
+.env
+.env.*
+!.env.example
+db.sqlite3
+.git/
+tests/

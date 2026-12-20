@@ -9,3 +9,5 @@ Sign in at /login with owner and the existing dashboard password. Secrets are se
 Run npm test and npm run build before deployment. Deploy explicitly to the named project. Verify unauthenticated API requests are rejected, sign-in works, leads load, a small discovery completes, and export works. Schedules remain disabled until enabled in Agent Control.
 
 The cron is configured for 09:00 UTC daily; weekly schedules run on Monday. Settings control the saved target. Paid directory providers are optional; OpenStreetMap is the fallback. Email alerts and generated AI pitches are not implemented.
+
+The public garment delay-risk tool uses a separate Django service and a private model artifact. Configure the server-only `MODEL_API_URL` on Vercel only after deploying that service; see [DELAY_RISK_MODEL_DEPLOYMENT.md](DELAY_RISK_MODEL_DEPLOYMENT.md). Never commit the `.joblib` model file.

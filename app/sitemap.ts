@@ -3,7 +3,21 @@ import { calculators } from '@/lib/calculators';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://araknet.tech';
-  const pages = ['', '/loans', '/mortgage', '/business-finance', '/investment', '/about', '/contact', '/disclaimer', '/privacy', '/terms', ...calculators.map(({ slug }) => `/calculators/${slug}`)];
+  const pages = [
+    '',
+    '/loans',
+    '/mortgage',
+    '/business-finance',
+    '/investment',
+    '/tools',
+    '/tools/garment-order-delay-risk-checker',
+    '/about',
+    '/contact',
+    '/disclaimer',
+    '/privacy',
+    '/terms',
+    ...calculators.map(({ slug }) => `/calculators/${slug}`),
+  ];
   return pages.map((path) => ({
     url: `${baseUrl}${path}`,
     lastModified: new Date(),

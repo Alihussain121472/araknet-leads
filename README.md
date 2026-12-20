@@ -4,6 +4,8 @@ Owner dashboard built with Next.js 16, React 19, TypeScript and MongoDB Atlas.
 
 The public homepage and `/tools` directory are intentionally free to use without an account or subscription. They provide calculators and checklists for small businesses; clearly labeled ad placements can be connected to an approved advertising provider after the site has useful content and sufficient traffic.
 
+The public Garment Order Delay Risk Checker at `/tools/garment-order-delay-risk-checker` uses a separate Django API and a private model artifact. It is not operational until that API is deployed and the server-only `MODEL_API_URL` is configured; see [the model deployment guide](docs/DELAY_RISK_MODEL_DEPLOYMENT.md). The displayed classifier score is not calibrated to a real-world probability.
+
 ## Setup
 
 Install with `npm ci`, copy `.env.example` to `.env.local`, set `MONGODB_URI` and `DASHBOARD_PASSWORD`, then run `npm run dev`. Sign in at `/login` with username `owner` and your configured password. Production uses secure, HTTP-only signed sessions. Changing the dashboard password invalidates existing sessions.

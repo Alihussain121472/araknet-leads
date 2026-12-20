@@ -1,0 +1,16 @@
+# Core web service (Django + Django REST Framework only)
+Django>=5.2,<6.0
+djangorestframework>=3.16,<4.0
+django-cors-headers>=4.7,<5.0
+gunicorn>=23.0,<24.0
+
+# ML runtime for loading late_order_model.joblib (16.4 MB artifact)
+# Verified directly against the uploaded artifact: pickled with scikit-learn 1.6.1.
+# Attempting to load it with scikit-learn 1.10.0 raises TypeError in Tree.__cinit__.
+# Loading with scikit-learn==1.6.1, numpy==2.0.2, pandas==2.2.3, joblib==1.4.2
+# produced 0 warnings and matched the Colab notebook's 45.5% sample output (0.454704).
+# Still verify your exact Colab versions if you retrain/re-export the artifact.
+numpy==2.0.2
+pandas==2.2.3
+scikit-learn==1.6.1
+joblib==1.4.2

@@ -16,6 +16,8 @@
 # misc
 .DS_Store
 *.pem
+*.joblib
+*.pkl
 
 # debug
 npm-debug.log*
