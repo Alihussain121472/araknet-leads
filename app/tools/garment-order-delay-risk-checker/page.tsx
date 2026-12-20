@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { AlertCircle, ShieldCheck, Sparkles } from 'lucide-react';
 import { DelayRiskChecker } from '@/components/DelayRiskChecker';
+import { ModelAvailabilityNotice } from '@/components/ModelAvailabilityNotice';
 import { ThemeToggle } from '@/components/ThemeToggle';
 
 const PAGE_URL = 'https://araknet.tech/tools/garment-order-delay-risk-checker';
@@ -60,9 +61,9 @@ export default function GarmentOrderDelayRiskCheckerPage() {
             aria-label="Primary"
             className="hidden items-center gap-6 text-sm text-text-secondary md:flex"
           >
-            <Link href="/#platform" className="hover:text-brand-link">Platform</Link>
-            <Link href="/tools" className="font-semibold text-brand-link">Tools</Link>
-            <Link href="/login" className="hover:text-brand-link">Workspace</Link>
+            <Link href="/#how-it-works" className="hover:text-brand-link">How it works</Link>
+            <Link href="/#model-details" className="hover:text-brand-link">Model details</Link>
+            <Link href="/" className="font-semibold text-brand-link">Home</Link>
           </nav>
           <ThemeToggle />
         </div>
@@ -79,15 +80,19 @@ export default function GarmentOrderDelayRiskCheckerPage() {
 
         <section className="mt-8 max-w-4xl">
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-brand-link">
-            Garment planning tool · No signup required
+            For garment factory owners and production teams · No signup required
           </p>
           <h1 className="mt-3 text-4xl font-bold leading-tight tracking-tight md:text-5xl">
-            Garment Order Delay Risk Checker
+            Review late-shipment risk for a planned garment order
           </h1>
           <p className="mt-5 text-lg leading-8 text-text-secondary">
-            Enter planning-time details for a garment purchase order to receive a server-side model risk score for late shipment.
+            Enter planning-time order details to request an advisory score from Araknet&apos;s trained model. The score is not a calibrated probability or a delivery guarantee.
           </p>
         </section>
+
+        <div className="mt-6">
+          <ModelAvailabilityNotice />
+        </div>
 
         <section
           aria-label="Scope and limitations"
@@ -117,15 +122,15 @@ export default function GarmentOrderDelayRiskCheckerPage() {
           </div>
         </section>
 
-        <div className="mt-10">
+        <div id="checker" className="mt-10 scroll-mt-24">
           <DelayRiskChecker />
         </div>
 
-        <article className="mt-16 grid gap-8 border-t border-border-default pt-12 md:grid-cols-2">
+        <article id="model-details" className="mt-16 grid scroll-mt-24 gap-8 border-t border-border-default pt-12 md:grid-cols-2">
           <div className="space-y-4">
             <h2 className="text-2xl font-bold">How the model prepares your inputs</h2>
             <p className="text-sm leading-7 text-text-secondary">
-              Your browser sends only planning-time inputs to Araknet&apos;s server endpoint, which forwards them to the Django REST Framework API hosting the trained scikit-learn RandomForest pipeline. The model file is never sent to or loaded in your browser.
+              Your browser sends planning-time inputs to Araknet&apos;s server endpoint, which validates and forwards them to the Django REST Framework API hosting the trained scikit-learn RandomForest pipeline. The private model file is never sent to or loaded in your browser.
             </p>
             <p className="text-sm leading-7 text-text-secondary">
               On the server, dates are parsed to derive <code>planned_fabric_lead_days</code>,{' '}

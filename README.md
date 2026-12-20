@@ -1,36 +1,26 @@
-# Araknet Business Lead Discovery
+# Araknet Factory Order Risk Tool
 
-Owner dashboard built with Next.js 16, React 19, TypeScript and MongoDB Atlas.
+Araknet is a planning-time garment order delay-risk checker for factory owners and production teams. Users enter order and production details that are available before shipment; the trained RandomForest model returns an advisory late-shipment risk score.
 
-The public website introduces Araknet's business lead-discovery workspace. Users can discover local businesses, review prospect details and opportunity indicators, manage lead status, tags and notes, export records, and prepare editable proposal drafts. Discovery results and drafts require human review; outreach is never sent automatically.
+## How predictions work
 
-The public `/tools` directory contains practical business resources, including a website cost calculator, marketing budget calculator, local SEO checklist, proposal generator, and garment order delay risk checker.
+1. The browser submits planning-time fields to the Next.js endpoint at `/api/v1/predict-late-risk`.
+2. The endpoint validates and normalizes inputs, then forwards only approved fields to the Django REST Framework API.
+3. Django loads the private `late_order_model.joblib` artifact and runs inference. The model is never sent to the browser and orders are not saved by the prediction service.
 
-The public Garment Order Delay Risk Checker at `/tools/garment-order-delay-risk-checker` uses a separate Django API and a private model artifact. It is not operational until that API is deployed and the server-only `MODEL_API_URL` is configured; see [the model deployment guide](docs/DELAY_RISK_MODEL_DEPLOYMENT.md). The displayed classifier score is not calibrated to a real-world probability.
+The model score is uncalibrated, is not a delivery guarantee, and has not been validated at new factories. Public predictions use `factory_id = Unknown`; factory teams should compare results with their own comparable order history before relying on the output. See [the deployment and model handoff guide](docs/DELAY_RISK_MODEL_DEPLOYMENT.md) for the artifact, feature schema, deployment, and validation details.
 
-## Setup
+## Local development
 
-Install with `npm ci`, copy `.env.example` to `.env.local`, set `MONGODB_URI` and `DASHBOARD_PASSWORD`, then run `npm run dev`. Sign in at `/login` with username `owner` and your configured password. Production uses secure, HTTP-only signed sessions. Changing the dashboard password invalidates existing sessions.
+Install the frontend dependencies with `npm ci`, copy `.env.example` to `.env.local`, and set the required variables for the existing workspace routes. Start the website with `npm run dev`.
 
-## Workflows
+The model API is a separate service in `backend/`. Install `backend/requirements.txt`, set `MODEL_PATH` to a private local copy of `late_order_model.joblib`, then start Django using the instructions in the deployment guide. Configure the frontend’s server-only `MODEL_API_URL` to the Django service base URL; without it, prediction requests return `503`.
 
-- Discover real businesses using Google Places, SerpAPI, or OpenStreetMap. Failed providers fall back to the next available directory.
-- Review leads, change pipeline status, add tags and notes, and export CSV or JSON.
-- Configure daily or Monday-only weekly discovery in Agent Control. Vercel invokes the cron at 09:00 UTC; the saved schedule must be enabled and `CRON_SECRET` configured. Hobby timing may vary within the hour.
-- Website status is inferred from directory listings and URL patterns. App availability is unverified. Scores and service suggestions are rules-based; they are not a live website audit or AI-generated pitch. Email notifications are not implemented.
+Never put the model artifact in `public/`, commit it to GitHub, or include it in the Vercel frontend deployment.
 
-## Growth Workspace
+## Checks
 
-Use Growth Workspace to check database/scheduler readiness, search up to five cities sequentially (up to 20 new results each), and rank saved prospects. Keep the page open during campaigns; Stop finishes the active city before stopping. Configured paid directory providers can charge for searches. Each discovery ranks a pool of up to 20 directory candidates, then inserts up to the requested number while skipping existing leads.
-
-Priority scores explain website opportunity, industry fit, contact availability and review evidence. Data completeness is not a confidence or conversion probability. The workspace generates editable, template-based outreach drafts with placeholders for your identity. No messages are sent automatically. Listings and suggested opportunities still need human verification.
-
-## Validation
-
-`npm test` tests authentication invariants. `npm run lint` checks TypeScript. `npm run build` validates the production build.
-
-## Deployment
-
-The intended production project is `araknet-leads-c463` in `alihussain121472s-projects`, serving araknet.tech. The repository explicitly selects the Next.js Vercel framework. Check project identity before deploying: older local links may point to a separate project.
-
-MongoDB Atlas must permit the deployment's network connections. Existing records are preserved. Do not commit environment files or credentials.
+- `npm test`
+- `npm run lint`
+- `npm run build`
+- From `backend/`: `python manage.py test`

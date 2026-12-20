@@ -14,12 +14,12 @@ export default function PrivacyPage() {
         
         <h2 style={{ fontSize: '20px', color: 'var(--text-primary)', marginTop: '32px', marginBottom: '16px' }}>1. Information We Collect</h2>
         <p style={{ marginBottom: '16px' }}>
-          We collect information that you provide directly to us, including when you create an account, update your profile, or use our lead discovery and proposal generation services. This may include your name, email address, and professional details.
+          When you use the garment order risk checker, the planning-time order fields you submit are processed to request a prediction. Do not enter confidential buyer or order information that you do not want processed by the service.
         </p>
         
         <h2 style={{ fontSize: '20px', color: 'var(--text-primary)', marginTop: '32px', marginBottom: '16px' }}>2. How We Use Your Information</h2>
         <p style={{ marginBottom: '16px' }}>
-          We use the information we collect to provide, maintain, and improve our services. This includes authenticating your account, saving your generated proposals, and analyzing usage patterns to optimize our AI lead discovery algorithms.
+          Submitted planning fields are sent to the server-side model API to return a risk score. The prediction service is stateless: Araknet does not save submitted orders in an application database or use them to retrain the model.
         </p>
 
         <h2 style={{ fontSize: '20px', color: 'var(--text-primary)', marginTop: '32px', marginBottom: '16px' }}>3. Data Security</h2>
@@ -29,7 +29,7 @@ export default function PrivacyPage() {
 
         <h2 style={{ fontSize: '20px', color: 'var(--text-primary)', marginTop: '32px', marginBottom: '16px' }}>4. Third-Party Services</h2>
         <p style={{ marginBottom: '16px' }}>
-          Our application integrates with third-party APIs (such as Google Places and SerpAPI) to discover business leads. We do not share your personal account information with these services, but your search queries are processed by them to return results.
+          The website is hosted by Vercel, and prediction requests are forwarded to the configured Django model service. These providers process requests as needed to deliver and operate the service.
         </p>
 
         <h2 style={{ fontSize: '20px', color: 'var(--text-primary)', marginTop: '32px', marginBottom: '16px' }}>5. Contact Us</h2>

@@ -6,11 +6,11 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'sw
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://araknet.tech'),
-  title: "Araknet | Business Prospecting Workspace",
-  description: "Search local businesses, review public details, organize your pipeline, and prepare personalized outreach drafts.",
+  title: "Araknet | Garment Order Delay Risk",
+  description: "A model-backed planning tool for garment factory owners to review late-shipment risk.",
   openGraph: {
-    title: "Araknet — Business Prospecting Workspace",
-    description: "Search local businesses, review prospects, and manage follow-up in one workspace.",
+    title: "Araknet — Garment Order Delay Risk",
+    description: "Review late-shipment risk for planned garment orders with Araknet's trained model.",
     images: ["/og-image.png"],
   },
   icons: {

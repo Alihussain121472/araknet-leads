@@ -19,17 +19,17 @@ export default function TermsPage() {
         
         <h2 style={{ fontSize: '20px', color: 'var(--text-primary)', marginTop: '32px', marginBottom: '16px' }}>2. Description of Service</h2>
         <p style={{ marginBottom: '16px' }}>
-          Araknet provides an AI-powered lead discovery and proposal generation tool for freelance developers and agencies. The service aggregates publicly available business data and assists in drafting outreach materials.
+          Araknet provides a planning-time garment order checker that returns an advisory late-shipment risk score from a trained machine-learning model.
         </p>
 
         <h2 style={{ fontSize: '20px', color: 'var(--text-primary)', marginTop: '32px', marginBottom: '16px' }}>3. Acceptable Use</h2>
         <p style={{ marginBottom: '16px' }}>
-          You agree to use the service only for lawful purposes. You must not use the service to send spam, distribute malicious software, or systematically scrape data in a manner that violates our rate limits or the terms of our third-party data providers.
+          You agree to submit only planning-time order information that you are authorized to use. Do not submit actual post-planning outcomes as model inputs or attempt to disrupt, reverse engineer, or overload the service.
         </p>
 
         <h2 style={{ fontSize: '20px', color: 'var(--text-primary)', marginTop: '32px', marginBottom: '16px' }}>4. API Usage and Limits</h2>
         <p style={{ marginBottom: '16px' }}>
-          When providing your own API keys for third-party services (like Google Places or SerpAPI), you are solely responsible for compliance with their respective terms of service and for any associated usage costs or limits.
+          The prediction is advisory, uncalibrated, and not a delivery guarantee. You are responsible for reviewing the output and making production decisions using appropriate current information and professional judgment.
         </p>
 
         <h2 style={{ fontSize: '20px', color: 'var(--text-primary)', marginTop: '32px', marginBottom: '16px' }}>5. Limitation of Liability</h2>

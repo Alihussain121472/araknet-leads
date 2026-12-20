@@ -3,9 +3,9 @@ export default function DisclaimerPage() {
     <main className="mx-auto max-w-3xl px-5 py-16">
       <h1 className="text-4xl font-bold">Service disclaimer</h1>
       <div className="mt-6 space-y-4 leading-7 text-text-secondary">
-        <p>Araknet provides business discovery, organization, and drafting tools. Information from external directories may be incomplete, outdated, or inaccurate, and opportunity indicators are guidance—not a guarantee of business need, conversion, or results.</p>
-        <p>Review and verify business information independently. Proposal and outreach drafts are starting points for your review; Araknet does not send messages automatically or make decisions on your behalf.</p>
-        <p>The garment order delay checker provides advisory planning support only. Its score is not a calibrated probability or a delivery guarantee.</p>
+        <p>Araknet’s garment order checker provides advisory planning support for late-shipment risk. It does not predict every cause of delay, recommend fabric or trim quantities, or guarantee an order’s delivery outcome.</p>
+        <p>The model’s score is not calibrated to a real-world probability. Public submissions treat factory ID as unknown, and performance at a new factory has not been validated. Results may not match your factory’s actual operations.</p>
+        <p>Use the score as one input for human review, validate it against comparable orders, and make production decisions using your team’s experience and current information.</p>
       </div>
     </main>
   );
