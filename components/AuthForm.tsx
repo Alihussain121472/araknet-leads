@@ -37,8 +37,10 @@ export function AuthForm({ mode, googleEnabled = false, initialError = '', passw
   }
 
   return <>
-    <GoogleButton enabled={googleEnabled} />
-    <div className="auth-divider"><span>or continue with email</span></div>
+    {googleEnabled && <>
+      <GoogleButton />
+      <div className="auth-divider"><span>or continue with email</span></div>
+    </>}
     {passwordReset && <p className="auth-success" role="status">Your password has been changed. Sign in with your new password.</p>}
     <form onSubmit={submit} className="auth-form" aria-busy={loading}>
       <div className="auth-field"><label htmlFor="email">Email address</label><input id="email" name="email" type="email" autoComplete="email" className="form-control" placeholder="you@company.com" required maxLength={254} /></div>

@@ -80,13 +80,13 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-soft border border-blue-500/20 text-xs font-semibold text-accent-blue mb-3">
               <Sparkles className="w-3.5 h-3.5" />
-              Autonomous Lead Discovery Engine
+              Business discovery workspace
             </div>
             <h2 className="text-2xl font-bold text-text-primary tracking-tight">
-              Ready to discover businesses that need websites & AI automation?
+              Find local businesses and review their opportunities.
             </h2>
             <p className="text-sm text-text-secondary mt-2 leading-relaxed">
-              Your agent searches business directories for website listings and estimates automation opportunities by industry. Verify each opportunity before outreach.
+              Search business directories by market, then review each listing and its opportunity signals before deciding whether to reach out.
             </p>
           </div>
           <div className="flex-shrink-0">
@@ -102,24 +102,23 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
         </div>
       </div>
 
-      {/* 5 Stats Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        {statCards.map((card, idx) => {
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
+        {statCards.map((card) => {
           const Icon = card.icon;
           return (
             <div
-              key={idx}
-              className={`p-5 rounded-2xl ${card.color} bg-card border border-border-default shadow-sm`}
+              key={card.title}
+              className={`rounded-2xl border border-border-default bg-card p-5 shadow-sm ${card.color}`}
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium text-text-secondary">{card.title}</span>
-                <div className="p-2 rounded-xl bg-page border border-border-default">
+                <div className="rounded-xl border border-border-default bg-page p-2">
                   <Icon className="w-4 h-4" />
                 </div>
               </div>
               <div className="mt-4">
-                <div className="text-3xl font-extrabold text-text-primary tracking-tight">{card.value}</div>
-                <div className="text-[11px] text-text-secondary mt-1 font-medium">{card.trend}</div>
+                <div className="text-3xl font-bold tracking-tight text-text-primary">{card.value}</div>
+                <div className="mt-1 text-[11px] font-medium text-text-secondary">{card.trend}</div>
               </div>
             </div>
           );
@@ -128,26 +127,39 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
 
       {/* Main Split Grid: High Opportunity Leads & Recent Activity Feed */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Left Column: Top High-Opportunity Prospects (2 cols) */}
-        <div className="lg:col-span-2 space-y-4">
+        <div className="space-y-4 lg:col-span-2">
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-base font-bold text-text-primary flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-accent-amber" />
-                Prime Digital Opportunities
+                <Users className="w-4 h-4 text-brand-link" />
+                Recently added leads
               </h3>
-              <p className="text-xs text-text-secondary">Businesses with highest need for websites & automation</p>
+              <p className="text-xs text-text-secondary">Review business listings and opportunity signals</p>
             </div>
             <button
               onClick={onViewAllLeads}
               className="text-xs font-semibold text-brand-link hover:text-accent-blue flex items-center gap-1 transition-colors"
             >
-              <span>View All Leads</span>
+              <span>              View all leads</span>
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
           </div>
 
-          <div className="space-y-3">
+          {recentLeads.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-border-input bg-card p-8 text-center sm:p-10">
+              <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-soft text-brand-link">
+                <Users className="h-5 w-5" />
+              </span>
+              <h4 className="mt-4 text-base font-semibold text-text-primary">Your lead list is ready to build</h4>
+              <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-text-secondary">
+                Choose a location and industry to find businesses. Review each result before adding it to your pipeline.
+              </p>
+              <button onClick={onLaunchAgent} className="btn-primary mt-5 inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold">
+                <Sparkles className="h-4 w-4" />
+                Start discovering
+              </button>
+            </div>
+          ) : <div className="space-y-3">
             {recentLeads.slice(0, 4).map((lead) => {
               const statusCfg = STATUS_COLORS[lead.lead_status] || STATUS_COLORS.new;
               const webBadge = WEBSITE_STATUS_BADGES[lead.website_status] || WEBSITE_STATUS_BADGES.no_website;
@@ -155,8 +167,16 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
               return (
                 <div
                   key={lead.id}
+                  role="button"
+                  tabIndex={0}
                   onClick={() => onOpenLead(lead)}
-                  className="group p-4 rounded-xl bg-card hover:bg-card-hover border border-border-default hover:border-blue-500/40 transition-all cursor-pointer shadow-md"
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      onOpenLead(lead);
+                    }
+                  }}
+                  className="group w-full rounded-xl border border-border-default bg-card p-4 text-left shadow-sm transition hover:border-blue-500/40 hover:bg-card-hover"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="space-y-1 flex-1">
@@ -202,7 +222,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                 </div>
               );
             })}
-          </div>
+          </div>}
         </div>
 
         {/* Right Column: Live Activity Feed */}

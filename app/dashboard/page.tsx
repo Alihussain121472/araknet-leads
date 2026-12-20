@@ -271,28 +271,28 @@ export default function DashboardPage() {
     switch (activeTab) {
       case 'overview':
         return {
-          title: 'Executive Overview',
-          subtitle: 'Real-time metrics, conversion funnel, and prime opportunities',
+          title: 'Overview',
+          subtitle: 'A clear view of your pipeline and recent activity.',
         };
       case 'agent':
         return {
           title: 'Discover Business Leads',
-          subtitle: 'Configure target markets, trigger discovery runs, and inspect live logs to find your clients leads with ai agent',
+          subtitle: 'Choose a market, run a search, and review the businesses you discover.',
         };
       case 'leads':
         return {
           title: 'My Leads',
-          subtitle: `Discovered business candidates (${leads.length} total) with digital presence audit`,
+          subtitle: `${leads.length} businesses saved to your workspace.`,
         };
       case 'proposals':
         return {
           title: 'Proposals',
-          subtitle: 'Generate targeted proposals for your selected leads',
+          subtitle: 'Create and refine proposals for your selected leads.',
         };
       case 'settings':
         return {
-          title: 'System Settings',
-          subtitle: 'API keys, system configuration, and preferences',
+          title: 'Settings',
+          subtitle: 'Manage your discovery preferences and workspace configuration.',
         };
       default:
         return { title: 'Dashboard', subtitle: 'Lead Discovery Platform' };
@@ -302,7 +302,7 @@ export default function DashboardPage() {
   const headerInfo = getTabHeader();
 
   return (
-    <div className="flex min-h-screen bg-page text-text-primary ">
+    <div className="flex min-h-screen min-w-0 bg-page text-text-primary">
       {/* Sidebar Navigation */}
       <Sidebar
         activeTab={activeTab}
@@ -325,9 +325,13 @@ export default function DashboardPage() {
           }}
         />
 
-        <main className="p-4 md:p-8 max-w-7xl w-full mx-auto flex-1">
+        <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-28 pt-5 sm:px-6 sm:pb-28 sm:pt-7 lg:px-8 lg:pb-8">
           {error && <div role="alert" className="mb-5 rounded-xl border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950 text-accent-rose p-4 text-sm">{error}<button onClick={() => setError('')} className="ml-4 underline">Dismiss</button></div>}
-          <form action="/api/auth/logout" method="post" className="mb-4 text-right"><button className="text-xs text-text-secondary hover:text-text-primary">Sign out</button></form>
+          <form action="/api/auth/logout" method="post" className="mb-5 flex justify-end">
+            <button type="submit" className="btn-ghost rounded-lg px-3 py-1.5 text-xs font-medium text-text-secondary">
+              Sign out
+            </button>
+          </form>
           {activeTab === 'overview' && (
             <OverviewSection
               stats={stats}

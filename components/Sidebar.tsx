@@ -1,14 +1,15 @@
+'use client';
+
 import React from 'react';
-import { 
-  LayoutDashboard, 
-  Bot, 
-  Users, 
-  BarChart3, 
-  Settings, 
-  Sparkles, 
-  ChevronRight,
+import Link from 'next/link';
+import {
+  Bot,
+  FileText,
+  LayoutDashboard,
+  Settings,
   ShieldCheck,
-  FileText
+  Sparkles,
+  Users,
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -17,113 +18,107 @@ interface SidebarProps {
   agentRunning: boolean;
 }
 
+const navItems = [
+  { id: 'overview', label: 'Overview', icon: LayoutDashboard },
+  { id: 'agent', label: 'Find leads', icon: Bot },
+  { id: 'leads', label: 'My leads', icon: Users },
+  { id: 'proposals', label: 'Proposals', icon: FileText },
+  { id: 'settings', label: 'Settings', icon: Settings },
+] as const;
+
 export const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, agentRunning }) => {
   const [role, setRole] = React.useState<string>('user');
 
   React.useEffect(() => {
     fetch('/api/auth/me')
-      .then(res => res.json())
-      .then(data => {
+      .then((res) => res.json())
+      .then((data) => {
         if (data.user) setRole(data.user.role);
       })
       .catch(() => {});
   }, []);
 
-  const navItems = [
-    { id: 'overview', label: 'Home', icon: LayoutDashboard, badge: null },
-    { 
-      id: 'agent', 
-      label: 'Find Leads', 
-      icon: Bot, 
-      badge: agentRunning ? 'Running' : 'Ready' 
-    },
-    { id: 'leads', label: 'My Leads', icon: Users, badge: null },
-    { id: 'proposals', label: 'Proposals', icon: FileText, badge: null },
-    { id: 'settings', label: 'Settings', icon: Settings, badge: null },
-  ];
+  const renderNavigation = (mobile = false) => (
+    <nav
+      aria-label={mobile ? 'Workspace navigation' : 'Main navigation'}
+      className={mobile ? `grid ${role === 'admin' ? 'grid-cols-6' : 'grid-cols-5'} gap-1` : 'space-y-1.5'}
+    >
+      {!mobile && <p className="px-3 pb-2 pt-5 text-[11px] font-semibold uppercase tracking-[0.14em] text-text-muted">Workspace</p>}
+      {navItems.map(({ id, label, icon: Icon }) => {
+        const isActive = activeTab === id;
+        const badge = id === 'agent' ? (agentRunning ? 'Running' : 'Ready') : null;
+        return (
+          <button
+            key={id}
+            type="button"
+            onClick={() => setActiveTab(id)}
+            aria-current={isActive ? 'page' : undefined}
+            aria-label={mobile ? label : undefined}
+            className={mobile
+              ? `flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-medium transition ${isActive ? 'bg-brand-soft text-brand-link' : 'text-text-muted hover:bg-page hover:text-text-primary'}`
+              : `flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${isActive ? 'border border-blue-500/20 bg-brand-soft text-brand-link shadow-sm' : 'text-text-secondary hover:bg-page hover:text-text-primary'}`}
+          >
+            <span className={`flex min-w-0 items-center ${mobile ? 'flex-col gap-1' : 'gap-3'}`}>
+              <Icon className={`h-4 w-4 shrink-0 ${isActive ? 'text-brand-link' : ''}`} aria-hidden="true" />
+              <span className="truncate">{label}</span>
+            </span>
+            {badge && !mobile && (
+              <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${agentRunning ? 'bg-amber-500/10 text-accent-amber' : 'bg-page text-text-muted'}`}>
+                {badge}
+              </span>
+            )}
+          </button>
+        );
+      })}
+      {mobile && role === 'admin' && (
+        <Link href="/admin" className="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-medium text-text-muted transition hover:bg-page hover:text-text-primary">
+          <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+          <span className="truncate">Admin</span>
+        </Link>
+      )}
+    </nav>
+  );
 
   return (
-    <aside className="w-64 bg-card border-r border-border-default flex flex-col justify-between h-screen sticky top-0 backdrop-blur-xl z-20">
-      <div>
-        {/* Brand Header */}
-        <div className="p-6 border-b border-border-default flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-cyan-400 flex items-center justify-center shadow-sm dark:shadow-lg shadow-blue-500/20">
-              <Sparkles className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <h1 className="text-base font-bold text-text-primary tracking-tight leading-none">
-                Araknet <span className="text-accent-cyan text-xs font-semibold uppercase tracking-wider">AI</span>
-              </h1>
-              <p className="text-xs text-text-secondary mt-1 font-medium">Business Discovery SaaS</p>
-            </div>
+    <>
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-border-default bg-card/95 backdrop-blur-xl lg:flex">
+        <div className="flex items-center gap-3 border-b border-border-default px-5 py-5">
+          <span className="brand-mark h-10 w-10 rounded-xl">
+            <Sparkles className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <div className="min-w-0">
+            <Link href="/" className="block truncate text-base font-bold tracking-tight text-text-primary">Araknet</Link>
+            <p className="mt-0.5 truncate text-xs text-text-muted">Business workspace</p>
           </div>
         </div>
 
-        {/* Navigation Menu */}
-        <nav className="p-4 space-y-1.5">
-          <p className="px-3 py-2 text-[10px] uppercase font-bold tracking-wider text-text-secondary">Main Menu</p>
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = activeTab === item.id;
-            return (
-              <button
-                key={item.id}
-                onClick={() => setActiveTab(item.id)}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${
-                  isActive
-                    ? 'bg-brand-soft text-brand-link border border-blue-500/30 shadow-sm'
-                    : 'text-text-secondary hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/50'
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <Icon className={`w-4 h-4 ${isActive ? 'text-brand-link' : 'text-text-secondary'}`} />
-                  <span>{item.label}</span>
-                </div>
-                {item.badge && (
-                  <span
-                    className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
-                      agentRunning
-                        ? 'bg-amber-500/20 text-amber-600 dark:text-accent-amber border border-amber-500/30 animate-pulse'
-                        : 'bg-slate-100 dark:bg-slate-800 text-text-secondary'
-                    }`}
-                  >
-                    {item.badge}
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </nav>
-      </div>
+        <div className="flex-1 px-3 py-3">{renderNavigation()}</div>
 
-      {/* Footer Profile & Status */}
-      <div className="p-4 border-t border-border-default space-y-3">
-        {role === 'admin' && (
-          <a
-            href="/admin"
-            className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-amber-500/10 text-accent-amber border border-amber-500/30 text-xs font-bold hover:bg-amber-500/20 transition-colors"
-          >
-            <ShieldCheck className="w-4 h-4" />
-            Admin Dashboard
-          </a>
-        )}
-        <div className="bg-page p-3 rounded-xl border border-border-default flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-blue-500/20 border border-blue-500/30 flex items-center justify-center text-brand-link font-bold text-xs">
-              {role === 'admin' ? 'ADM' : 'USR'}
-            </div>
-            <div className="overflow-hidden">
-              <p className="text-xs font-semibold text-text-primary truncate">Araknet Workspace</p>
-              <p className="text-[11px] text-accent-emerald flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-                {role === 'admin' ? 'Owner Dashboard' : 'User Dashboard'}
+        <div className="space-y-3 border-t border-border-default p-4">
+          {role === 'admin' && (
+            <Link href="/admin" className="flex items-center justify-center gap-2 rounded-xl border border-amber-500/20 bg-amber-500/5 px-3 py-2.5 text-xs font-semibold text-accent-amber transition hover:bg-amber-500/10">
+              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+              Admin dashboard
+            </Link>
+          )}
+          <div className="flex items-center gap-3 rounded-xl border border-border-default bg-page p-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-soft text-xs font-bold text-brand-link">
+              {role === 'admin' ? 'AD' : 'AR'}
+            </span>
+            <div className="min-w-0">
+              <p className="truncate text-xs font-semibold text-text-primary">Araknet Workspace</p>
+              <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-text-muted">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                {role === 'admin' ? 'Administrator' : 'Signed in'}
               </p>
             </div>
           </div>
-          <ShieldCheck className="w-4 h-4 text-text-secondary" />
         </div>
-      </div>
-    </aside>
+      </aside>
+
+      <nav aria-label="Workspace navigation" className="fixed inset-x-0 bottom-0 z-40 border-t border-border-default bg-card/95 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-1.5 shadow-[0_-8px_24px_rgba(15,23,42,0.08)] backdrop-blur-xl lg:hidden">
+        {renderNavigation(true)}
+      </nav>
+    </>
   );
 };
