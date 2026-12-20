@@ -6,7 +6,7 @@ export type TriggerType = 'manual' | 'schedule' | 'n8n_webhook';
 export interface User {
   id: string;
   email: string;
-  password_hash: string;
+  password_hash: string | null;
   role: 'admin' | 'user';
   created_at: string;
 }

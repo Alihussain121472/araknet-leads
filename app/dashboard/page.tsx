@@ -276,8 +276,8 @@ export default function DashboardPage() {
         };
       case 'agent':
         return {
-          title: 'Discover Business Leads',
-          subtitle: 'Choose a market, run a search, and review the businesses you discover.',
+          title: 'Find prospects',
+          subtitle: 'Search a market, review business details, and save prospects to your pipeline.',
         };
       case 'leads':
         return {
@@ -295,7 +295,7 @@ export default function DashboardPage() {
           subtitle: 'Manage your discovery preferences and workspace configuration.',
         };
       default:
-        return { title: 'Dashboard', subtitle: 'Lead Discovery Platform' };
+        return { title: 'Workspace', subtitle: 'Business prospecting and follow-up.' };
     }
   };
 

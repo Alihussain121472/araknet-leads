@@ -80,13 +80,13 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-soft border border-blue-500/20 text-xs font-semibold text-accent-blue mb-3">
               <Sparkles className="w-3.5 h-3.5" />
-              Business discovery workspace
+              Prospecting workspace
             </div>
             <h2 className="text-2xl font-bold text-text-primary tracking-tight">
-              Find local businesses and review their opportunities.
+              Find businesses and decide which are worth pursuing.
             </h2>
             <p className="text-sm text-text-secondary mt-2 leading-relaxed">
-              Search business directories by market, then review each listing and its opportunity signals before deciding whether to reach out.
+              Search available business directories, review each listing, and choose which prospects to follow up with.
             </p>
           </div>
           <div className="flex-shrink-0">
@@ -95,7 +95,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
               className="btn-primary flex items-center gap-2.5 px-6 py-3.5 rounded-xl font-semibold text-sm shadow-sm"
             >
               <Sparkles className="w-4 h-4 text-white" />
-              <span>Launch Discovery Agent</span>
+              <span>Search for prospects</span>
               <ArrowUpRight className="w-4 h-4 text-white" />
             </button>
           </div>

@@ -60,6 +60,8 @@ export default async function proxy(request: NextRequest) {
     path === '/api/v1/predict-late-risk/' ||
     path === '/api/auth/login' ||
     path === '/api/auth/signup' ||
+    path === '/api/auth/google' ||
+    path === '/api/auth/google/callback' ||
     path === '/api/auth/logout' ||
     path.startsWith('/api/proposals') ||
     path === '/proposals'

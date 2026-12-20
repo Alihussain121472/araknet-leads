@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { AuthForm } from '@/components/AuthForm';
 import { AuthShell } from '@/components/AuthShell';
 
-export const metadata: Metadata = { title: 'Create your workspace | Araknet' };
+export const metadata: Metadata = { title: 'Create your Araknet account' };
 
 export default function SignupPage() {
   const googleEnabled = Boolean(
@@ -11,8 +11,8 @@ export default function SignupPage() {
 
   return (
     <AuthShell
-      title="Create your workspace"
-      description="Set up your account to discover businesses and organize your pipeline."
+      title="Create your account"
+      description="Set up a workspace to research local businesses and manage your prospect pipeline."
     >
       <AuthForm mode="signup" googleEnabled={googleEnabled} />
     </AuthShell>

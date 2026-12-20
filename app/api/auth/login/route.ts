@@ -28,7 +28,7 @@ export async function POST(request: NextRequest) {
 
   const user = await getUserByEmail(String(email).trim().toLowerCase());
   
-  if (!user || !(await comparePassword(String(password), user.password_hash))) {
+  if (!user || !user.password_hash || !(await comparePassword(String(password), user.password_hash))) {
     if (request.headers.get('accept')?.includes('json')) {
       return NextResponse.json({ error: 'Invalid email or password' }, { status: 401 });
     }

@@ -8,9 +8,9 @@ export function AuthShell({ title, description, children }: { title: string; des
     <aside className="auth-story" aria-label="About Araknet">
       <Brand onDark />
       <div className="auth-story-content">
-        <p className="auth-eyebrow">DISCOVER. UNDERSTAND. CONNECT.</p>
-        <h2>Find your next<br className="hidden min-[1025px]:block" /> business opportunity.</h2>
-        <p className="auth-story-description">Find local businesses, review their digital presence, and turn your research into a personal proposal.</p>
+        <p className="auth-eyebrow">RESEARCH. ORGANIZE. REACH OUT.</p>
+        <h2>Build a more<br className="hidden min-[1025px]:block" /> considered pipeline.</h2>
+        <p className="auth-story-description">Search local businesses, review available details, and prepare outreach you can personalize.</p>
         <TerminalDemo />
       </div>
       <p className="auth-story-note">Built for freelance developers and agencies.</p>

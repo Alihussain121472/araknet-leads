@@ -4,8 +4,8 @@ import { ProposalAgentSection } from '@/components/sections/ProposalAgentSection
 import { ArrowLeft, Sparkles } from 'lucide-react';
 
 export const metadata = {
-  title: 'Proposal Strategist | Araknet AI',
-  description: 'AI-Powered Freelance Proposal Strategist for Upwork, Direct Outreach, LinkedIn, and Agency RFPs.',
+  title: 'Proposal Drafts | Araknet',
+  description: 'Create, review, and personalize proposal drafts for prospects in your pipeline.',
 };
 
 export default function ProposalsPage() {
@@ -27,9 +27,9 @@ export default function ProposalsPage() {
             </div>
             <div>
               <h1 className="text-sm font-bold text-text-primary tracking-tight leading-none">
-                Araknet <span className="text-accent-cyan font-normal">| Proposal Strategist</span>
+                Araknet <span className="text-accent-cyan font-normal">| Proposal drafts</span>
               </h1>
-              <p className="text-[11px] text-text-secondary mt-0.5">araknet.tech AI Proposal Engine</p>
+              <p className="text-[11px] text-text-secondary mt-0.5">Drafts for your next client conversation</p>
             </div>
           </div>
         </div>

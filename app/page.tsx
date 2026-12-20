@@ -15,24 +15,24 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Araknet | Business Lead Discovery',
+  title: 'Araknet | Business Prospecting Workspace',
   description:
-    'Find promising local business leads, review their digital presence, organize your pipeline, and prepare personalized proposals with Araknet.',
+    'Search local businesses by market, review public details, organize prospects, and prepare outreach drafts in one workspace.',
   alternates: { canonical: 'https://araknet.tech/' },
 };
 
 const features = [
   {
     icon: Search,
-    title: 'Discover the right businesses',
+    title: 'Search by market',
     description:
-      'Choose a city and industry to find real businesses from available directory providers.',
+    'Choose a location and industry to find businesses from available directory providers.',
   },
   {
     icon: Globe2,
-    title: 'Spot useful opportunities',
+    title: 'Review each prospect',
     description:
-      'Review available contact details, website signals, and explainable opportunity indicators before reaching out.',
+    'Check available contact details, website information, and opportunity indicators before deciding what to do next.',
   },
   {
     icon: Users,
@@ -42,9 +42,9 @@ const features = [
   },
   {
     icon: FileText,
-    title: 'Prepare thoughtful proposals',
+    title: 'Draft relevant proposals',
     description:
-      'Create and edit tailored proposal drafts for a lead, then review everything before sending it yourself.',
+    'Create and edit proposal drafts for a business, then personalize and send them yourself.',
   },
   {
     icon: Settings2,
@@ -114,13 +114,13 @@ export default function HomePage() {
           <div>
             <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-border-default bg-card/70 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-brand-link">
               <span className="h-2 w-2 rounded-full bg-accent-emerald" />
-              Business lead discovery workspace
+              Local business prospecting workspace
             </p>
             <h1 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight md:text-6xl">
-              Find your next client. Build a stronger pipeline.
+              Find businesses. Start better conversations.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-text-secondary">
-              Araknet helps you discover local businesses, review their digital presence, organize prospects, and prepare relevant proposals—all in one place.
+              Search by location and industry, review each business, track follow-ups, and draft proposals you can personalize.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/signup" className="btn-primary inline-flex items-center gap-2 rounded-xl px-5 py-3 font-semibold">
@@ -192,9 +192,9 @@ export default function HomePage() {
       <section id="platform" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-20 md:py-24">
         <div className="max-w-2xl">
           <p className="text-sm font-bold uppercase tracking-[0.16em] text-brand-link">One connected workspace</p>
-          <h2 className="mt-3 text-3xl font-bold md:text-4xl">The tools to move from prospecting to a real conversation</h2>
+          <h2 className="mt-3 text-3xl font-bold md:text-4xl">From business search to organized follow-up</h2>
           <p className="mt-4 leading-7 text-text-secondary">
-            Spend less time switching between directories and spreadsheets. Keep discovery, lead review, and proposal preparation connected.
+            Keep business discovery, prospect review, pipeline tracking, and proposal drafting together in one workspace.
           </p>
         </div>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -245,8 +245,8 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-14 md:flex-row md:items-center md:justify-between">
           <div>
             <div className="inline-flex items-center gap-2 text-sm font-semibold text-brand-link"><Sparkles className="h-4 w-4" /> Araknet</div>
-            <h2 className="mt-2 text-2xl font-bold">Start building a more organized pipeline.</h2>
-            <p className="mt-2 text-text-secondary">Find businesses worth reviewing, then make every next step your own.</p>
+            <h2 className="mt-2 text-2xl font-bold">Make your next market easier to work through.</h2>
+            <p className="mt-2 text-text-secondary">Review prospects, keep follow-ups organized, and stay in control of every conversation.</p>
           </div>
           <Link href="/signup" className="btn-primary inline-flex w-fit items-center gap-2 rounded-xl px-5 py-3 font-semibold">
             Open your workspace <ArrowRight className="h-4 w-4" />

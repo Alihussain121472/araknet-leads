@@ -9,6 +9,7 @@ function load(file) {
  mod.paths = module.paths; mod._compile(code, file); return mod.exports;
 }
 const { createSession, validSession, validBasic, SESSION_SECONDS } = load('lib/session.ts');
+const { oauthStatesMatch } = load('lib/oauth-state.ts');
 const secret = 'test-only-password:unicode-\u2713';
 test('valid sessions expire after seven days', () => {
  const now = 1800000000000, token = createSession(secret, now);
@@ -20,6 +21,12 @@ test('tampered, malformed and wrong-password sessions fail closed', () => {
  for (const value of ['', undefined, 'NaN.x', token + '.extra', token + '0']) assert.equal(validSession(value, secret), false);
  assert.equal(validSession(token, 'different-password'), false);
  assert.equal(validSession(token, ''), false);
+});
+test('OAuth state comparison accepts only the expected non-empty state', () => {
+ assert.equal(oauthStatesMatch('state-value', 'state-value'), true);
+ assert.equal(oauthStatesMatch('state-value', 'another-state'), false);
+ assert.equal(oauthStatesMatch('short', 'longer-state'), false);
+ assert.equal(oauthStatesMatch('', ''), false);
 });
 test('Basic authentication supports colon and Unicode passwords', () => {
  const basic = value => 'Basic ' + Buffer.from(value).toString('base64');
