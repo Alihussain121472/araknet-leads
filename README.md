@@ -1,8 +1,10 @@
-# Araknet Business Discovery and Free Growth Tools
+# Araknet Business Lead Discovery
 
 Owner dashboard built with Next.js 16, React 19, TypeScript and MongoDB Atlas.
 
-The public homepage and `/tools` directory are intentionally free to use without an account or subscription. They provide calculators and checklists for small businesses; clearly labeled ad placements can be connected to an approved advertising provider after the site has useful content and sufficient traffic.
+The public website introduces Araknet's business lead-discovery workspace. Users can discover local businesses, review prospect details and opportunity indicators, manage lead status, tags and notes, export records, and prepare editable proposal drafts. Discovery results and drafts require human review; outreach is never sent automatically.
+
+The public `/tools` directory contains practical business resources, including a website cost calculator, marketing budget calculator, local SEO checklist, proposal generator, and garment order delay risk checker.
 
 The public Garment Order Delay Risk Checker at `/tools/garment-order-delay-risk-checker` uses a separate Django API and a private model artifact. It is not operational until that API is deployed and the server-only `MODEL_API_URL` is configured; see [the model deployment guide](docs/DELAY_RISK_MODEL_DEPLOYMENT.md). The displayed classifier score is not calibrated to a real-world probability.
 
@@ -32,9 +34,3 @@ Priority scores explain website opportunity, industry fit, contact availability 
 The intended production project is `araknet-leads-c463` in `alihussain121472s-projects`, serving araknet.tech. The repository explicitly selects the Next.js Vercel framework. Check project identity before deploying: older local links may point to a separate project.
 
 MongoDB Atlas must permit the deployment's network connections. Existing records are preserved. Do not commit environment files or credentials.
-
-## Free-site monetization
-
-The public pages are designed for organic search and advertising rather than paid subscriptions. Apply for an advertising account only after publishing helpful, original content and completing the provider's site review. Never ask visitors to click ads, and keep ads clearly separate from tool controls.
-
-After approval, connect the provider's publisher script and ad units through the deployment environment. Submit `https://araknet.tech/sitemap.xml` in Google Search Console and monitor indexing and Core Web Vitals. Search Console does not pay for clicks; advertising-provider approval and valid traffic are required for revenue.

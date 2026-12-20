@@ -1,1 +1,12 @@
-export default function DisclaimerPage() { return <main className="mx-auto max-w-3xl px-5 py-16"><h1 className="text-4xl font-bold">Disclaimer</h1><div className="mt-6 space-y-4 text-text-secondary"><p>Araknet calculators provide educational estimates only. They are not financial, tax, investment, legal, or accounting advice, and they are not a guarantee of any rate, payment, return, or approval.</p><p>Actual outcomes depend on your lender, provider, contract, fees, taxes, market conditions, and personal circumstances. Verify important decisions with a qualified professional.</p></div></main>; }
+export default function DisclaimerPage() {
+  return (
+    <main className="mx-auto max-w-3xl px-5 py-16">
+      <h1 className="text-4xl font-bold">Service disclaimer</h1>
+      <div className="mt-6 space-y-4 leading-7 text-text-secondary">
+        <p>Araknet provides business discovery, organization, and drafting tools. Information from external directories may be incomplete, outdated, or inaccurate, and opportunity indicators are guidance—not a guarantee of business need, conversion, or results.</p>
+        <p>Review and verify business information independently. Proposal and outreach drafts are starting points for your review; Araknet does not send messages automatically or make decisions on your behalf.</p>
+        <p>The garment order delay checker provides advisory planning support only. Its score is not a calibrated probability or a delivery guarantee.</p>
+      </div>
+    </main>
+  );
+}

@@ -60,11 +60,9 @@ export default function GarmentOrderDelayRiskCheckerPage() {
             aria-label="Primary"
             className="hidden items-center gap-6 text-sm text-text-secondary md:flex"
           >
-            <Link href="/loans" className="hover:text-brand-link">Loans</Link>
-            <Link href="/mortgage" className="hover:text-brand-link">Mortgage</Link>
-            <Link href="/business-finance" className="hover:text-brand-link">Business finance</Link>
-            <Link href="/investment" className="hover:text-brand-link">Investment</Link>
+            <Link href="/#platform" className="hover:text-brand-link">Platform</Link>
             <Link href="/tools" className="font-semibold text-brand-link">Tools</Link>
+            <Link href="/login" className="hover:text-brand-link">Workspace</Link>
           </nav>
           <ThemeToggle />
         </div>
@@ -73,8 +71,6 @@ export default function GarmentOrderDelayRiskCheckerPage() {
       <div className="mx-auto w-full max-w-7xl px-5 py-12">
         <nav aria-label="Breadcrumb" className="text-sm text-text-muted">
           <Link href="/" className="hover:text-brand-link">Home</Link>
-          <span className="mx-2">/</span>
-          <Link href="/business-finance" className="hover:text-brand-link">Business finance</Link>
           <span className="mx-2">/</span>
           <Link href="/tools" className="hover:text-brand-link">Tools</Link>
           <span className="mx-2">/</span>

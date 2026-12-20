@@ -10,7 +10,7 @@
   - Exposes:
     - `POST /api/v1/predict-late-risk/`
     - `GET /api/v1/health/` (returns `200` when model is loaded, `503` otherwise; never leaks filesystem paths)
-- **Public-route fix in `proxy.ts`:** Previously, `proxy.ts` omitted `/business-finance`, `/loans`, `/mortgage`, `/investment`, `/calculators/*`, `/about`, `/contact`, `/disclaimer`, `/app`, `/favicon.svg`, and `/og-image.png`, causing live `araknet.tech` to 307-redirect those pages to `/login`. Those routes (and `/api/v1/predict-late-risk`) are now allowlisted so they are publicly reachable and indexable without `X-Robots-Tag: noindex, nofollow`.
+- **Public routes:** The public product site, `/tools/*`, legal and information pages, and `/api/v1/predict-late-risk` are reachable without signing in. Workspace pages remain protected. Retired finance and calculator URLs redirect to `/tools`.
 
 ---
 

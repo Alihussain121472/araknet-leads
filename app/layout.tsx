@@ -7,10 +7,10 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'sw
 export const metadata: Metadata = {
   metadataBase: new URL('https://araknet.tech'),
   title: "Araknet | Business Lead Discovery",
-  description: "Find local businesses that need your services. Araknet audits their digital presence and generates outreach proposals automatically.",
+  description: "Discover local business leads, review their digital presence, organize your pipeline, and prepare proposals with Araknet.",
   openGraph: {
     title: "Araknet — AI Lead Discovery",
-    description: "Find, audit, and pitch local businesses in minutes.",
+    description: "Find local business leads, review opportunities, and manage your outreach workflow.",
     images: ["/og-image.png"],
   },
   icons: {

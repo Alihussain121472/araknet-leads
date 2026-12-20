@@ -9,7 +9,15 @@ const getJwtSecret = () => {
 
 export default async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
+  const normalizedPath = path.replace(/\/+$/, '') || '/';
   const authHeader = request.headers.get('authorization') || '';
+
+  const retiredFinancePath =
+    ['/loans', '/mortgage', '/business-finance', '/investment', '/calculators'].includes(normalizedPath) ||
+    normalizedPath.startsWith('/calculators/');
+  if (retiredFinancePath) {
+    return NextResponse.redirect(new URL('/tools', request.url));
+  }
 
   // 1. Allow cron
   const cronSecret = process.env.CRON_SECRET;
@@ -38,11 +46,6 @@ export default async function proxy(request: NextRequest) {
   // 3. Public Routes
   if (
     path === '/' ||
-    path === '/loans' ||
-    path === '/mortgage' ||
-    path === '/business-finance' ||
-    path === '/investment' ||
-    path.startsWith('/calculators/') ||
     path === '/tools' ||
     path.startsWith('/tools/') ||
     path === '/about' ||
